@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "767290656777",
+    "project_id": "lifesync-7e475",
+    "storage_bucket": "lifesync-7e475.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:767290656777:android:f92370181f3d62b236d0d8",
+        "android_client_info": {
+          "package_name": "com.lyvratech.lifesync"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "767290656777-oksbp61p4dm6g7a1t5363tunkqhaia22.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lyvratech.lifesync",
+            "certificate_hash": "2b88d42bd32c3c4463d137d767a166673cc68923"
+          }
+        },
+        {
+          "client_id": "767290656777-u8s2ujr4bdhae3jgvq4r413kq472dvr5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATaDsQ0uL5YU5hPmX2M9wD7XNk3K3cMto"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "767290656777-u8s2ujr4bdhae3jgvq4r413kq472dvr5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
