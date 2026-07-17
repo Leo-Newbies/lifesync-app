@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:lifesync/models/schedule_session.dart';
+import '../../../core/services/firestore_services.dart';
 import '../../../core/services/notification_service.dart';
 
 class ScheduleFormModal extends StatefulWidget {
@@ -26,7 +27,7 @@ class _ScheduleFormModalState extends State<ScheduleFormModal> {
     'Belajar',
     'Kesehatan',
     'Hiburan / Me-Time',
-    'Lainnya'
+    'Lainnya',
   ];
 
   @override
@@ -34,7 +35,8 @@ class _ScheduleFormModalState extends State<ScheduleFormModal> {
     super.initState();
     final isEdit = widget.session != null;
     _titleController = TextEditingController(
-        text: isEdit ? widget.session!.title : '');
+      text: isEdit ? widget.session!.title : '',
+    );
 
     // 🛡️ SAFEGUARD: Jika kategori data lama tidak ada di daftar baru, fallback otomatis ke 'Olahraga' agar tidak crash
     if (isEdit && _daftarKategori.contains(widget.session!.category)) {
@@ -90,19 +92,38 @@ class _ScheduleFormModalState extends State<ScheduleFormModal> {
       await widget.session!.save();
       debugPrint('💾 Schedule updated in database');
 
+      try {
+        final String scheduleId = widget.session!.key.toString();
+        await FirestoreService.syncSchedule(uid, widget.session!, scheduleId);
+        debugPrint('☁️ Schedule updated in Firestore');
+      } catch (e) {
+        debugPrint('❌ Failed to update schedule in Firestore: $e');
+      }
+
       // RESCHEDULE DENGAN DATA BARU
       await NotificationService.scheduleTripleGuardNotification(
-          widget.session!);
+        widget.session!,
+      );
       debugPrint('📋 Rescheduled notifications with new time');
     } else {
       final newSchedule = ScheduleSession(
         title: _titleController.text.trim(),
         dateTime: _selectedDateTime,
         category: _selectedCategory,
+        isCompleted: false,
+        note: '',
       );
 
-      await box.add(newSchedule);
-      debugPrint('💾 New schedule added to database');
+      final int primaryKey = await box.add(newSchedule);
+      debugPrint('💾 New schedule added to database with key: $primaryKey');
+
+      try {
+        final String scheduleId = primaryKey.toString();
+        await FirestoreService.syncSchedule(uid, newSchedule, scheduleId);
+        debugPrint('☁️ New schedule synced to Firestore');
+      } catch (e) {
+        debugPrint('❌ Failed to sync new schedule to Firestore: $e');
+      }
 
       // SCHEDULE NOTIFIKASI UNTUK YANG BARU
       await NotificationService.scheduleTripleGuardNotification(newSchedule);
@@ -123,7 +144,8 @@ class _ScheduleFormModalState extends State<ScheduleFormModal> {
         top: 24,
         left: 24,
         right: 24,
-        bottom: MediaQuery.of(context).viewInsets.bottom +
+        bottom:
+            MediaQuery.of(context).viewInsets.bottom +
             (bottomPadding > 0 ? bottomPadding + 24 : 32),
       ),
       child: Column(
@@ -135,7 +157,10 @@ class _ScheduleFormModalState extends State<ScheduleFormModal> {
                 ? 'Edit Jadwal'
                 : 'Tambah Jadwal Aktivitas Baru',
             style: const TextStyle(
-                color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 24),
           TextField(
@@ -147,10 +172,13 @@ class _ScheduleFormModalState extends State<ScheduleFormModal> {
               filled: true,
               fillColor: const Color(0xFF1E2238),
               border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide.none),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 16,
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -164,10 +192,13 @@ class _ScheduleFormModalState extends State<ScheduleFormModal> {
               filled: true,
               fillColor: const Color(0xFF1E2238),
               border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide.none),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8,
+              ),
             ),
             items: _daftarKategori.map((String value) {
               return DropdownMenuItem<String>(value: value, child: Text(value));
@@ -178,21 +209,30 @@ class _ScheduleFormModalState extends State<ScheduleFormModal> {
           ),
           const SizedBox(height: 16),
           ListTile(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             tileColor: const Color(0xFF1E2238),
-            leading: const Icon(Icons.access_time_filled_rounded,
-                color: Color(0xFF3C5CE8)),
-            title: const Text('Jam Pelaksanaan',
-                style: TextStyle(color: Colors.grey, fontSize: 12)),
+            leading: const Icon(
+              Icons.access_time_filled_rounded,
+              color: Color(0xFF3C5CE8),
+            ),
+            title: const Text(
+              'Jam Pelaksanaan',
+              style: TextStyle(color: Colors.grey, fontSize: 12),
+            ),
             subtitle: Text(
               "${_selectedDateTime.hour.toString().padLeft(2, '0')}:${_selectedDateTime.minute.toString().padLeft(2, '0')} WIB",
               style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 15),
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+              ),
             ),
-            trailing:
-                const Icon(Icons.edit_calendar_rounded, color: Colors.white54),
+            trailing: const Icon(
+              Icons.edit_calendar_rounded,
+              color: Colors.white54,
+            ),
             onTap: () => _pickTime(context),
           ),
           const SizedBox(height: 32),
@@ -203,16 +243,18 @@ class _ScheduleFormModalState extends State<ScheduleFormModal> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF22C55E),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16)),
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 elevation: 0,
               ),
               onPressed: _saveForm,
               child: const Text(
                 'Simpan ke Universal Goals',
                 style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16),
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
               ),
             ),
           ),
