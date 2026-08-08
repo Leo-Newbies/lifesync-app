@@ -182,7 +182,7 @@ class _StartRunningDialogState extends State<StartRunningDialog> with TickerProv
                     Text(
                       '✓ Pastikan GPS aktif di perangkat Anda\n'
                       '✓ Cukup baterai untuk tracking (~30 min)\n'
-                      '✓ Aplikasi membutuhkan akses lokasi real-time',
+                      '✓ Aplikasi mengumpulkan data lokasi untuk melacak rute lari Anda, bahkan saat aplikasi ditutup atau sedang tidak digunakan (latar belakang).',
                       style: TextStyle(
                         fontSize: 11,
                         color: widget.isDark ? Colors.grey[300] : Colors.grey[700],
