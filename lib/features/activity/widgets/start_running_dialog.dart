@@ -42,6 +42,43 @@ class _StartRunningDialogState extends State<StartRunningDialog> with TickerProv
       final String uid = FirebaseAuth.instance.currentUser?.uid ?? 'guest';
       final box = await Hive.openBox<RunSession>('run_sessions_$uid');
 
+
+      // Izin Background Location
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF22C55E).withOpacity(0.08),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: const Color(0xFF22C55E).withOpacity(0.2),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.location_on_rounded,
+                          color: Color(0xFF22C55E),
+                          size: 18,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Aplikasi akan meminta izin untuk mengakses lokasi di latar belakang agar dapat melacak rute lari Anda secara akurat.',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: widget.isDark ? Colors.grey[300] : Colors.grey[700],
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                ]
+              )
       // Buat run session baru dengan waktu mulai sekarang
       final String runId = DateTime.now().millisecondsSinceEpoch.toString();
       final newRun = RunSession(
@@ -132,7 +169,7 @@ class _StartRunningDialogState extends State<StartRunningDialog> with TickerProv
                 ),
               ),
               const SizedBox(height: 20),
-
+              
               // 📝 Title
               Text(
                 'Mulai Aktivitas Lari?',
@@ -182,7 +219,6 @@ class _StartRunningDialogState extends State<StartRunningDialog> with TickerProv
                     Text(
                       '✓ Pastikan GPS aktif di perangkat Anda\n'
                       '✓ Cukup baterai untuk tracking (~30 min)\n'
-                      '✓ Aplikasi mengumpulkan data lokasi untuk melacak rute lari Anda, bahkan saat aplikasi ditutup atau sedang tidak digunakan (latar belakang).',
                       style: TextStyle(
                         fontSize: 11,
                         color: widget.isDark ? Colors.grey[300] : Colors.grey[700],
