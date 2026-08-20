@@ -78,7 +78,8 @@ class _StartRunningDialogState extends State<StartRunningDialog> with TickerProv
                     ),
                   )
                 ]
-              )
+              );
+              
       // Buat run session baru dengan waktu mulai sekarang
       final String runId = DateTime.now().millisecondsSinceEpoch.toString();
       final newRun = RunSession(
@@ -218,7 +219,7 @@ class _StartRunningDialogState extends State<StartRunningDialog> with TickerProv
                     const SizedBox(height: 8),
                     Text(
                       '✓ Pastikan GPS aktif di perangkat Anda\n'
-                      '✓ Cukup baterai untuk tracking (~30 min)\n'
+                      '✓ Cukup baterai untuk tracking (~30 min)\n',
                       style: TextStyle(
                         fontSize: 11,
                         color: widget.isDark ? Colors.grey[300] : Colors.grey[700],
