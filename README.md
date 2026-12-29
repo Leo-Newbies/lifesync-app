@@ -1,17 +1,28 @@
-# lifesync
+# LifeSync
+*LifeSync. Sync Your Life, Own Your Pace.*
 
-A new Flutter project.
+Aplikasi mobile Android berbasis **Flutter** untuk membantu mengatur rutinitas harian dalam satu alur: pelacakan lari, anggaran, jadwal, dan asisten jadwal AI.
 
-## Getting Started
+## Fitur Utama
+- **Running Tracker:** Pencatatan aktivitas lari
+- **Budget Tracker:** Pemantauan anggaran harian/bulanan
+- **Schedule Tracker:** Pengelolaan jadwal aktivitas
+- **AI Schedule Assistant:** Bantuan merapikan susunan jadwal menggunakan Gemini API
 
-This project is a starting point for a Flutter application.
+## Tech Stack
+- **Framework & Bahasa:** Flutter, Dart
+- **Backend / Services:** Firebase, Gemini API
+- **Kolaborasi & Workflow:** Git, GitHub, VS Code Live Share
 
-A few resources to get you started if this is your first Flutter project:
+## Peran & Tim Pengembang
+- **Damianus Mangihut Mulia Manurung** — CEO & Co-Founder
+- **Leo Rizki Firmansyah** — CTO & Co-Founder
+- **Maritsa Dinda Maghfira** — CPO & Co-Founder
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Status Rilis
+Sedang dalam tahap persiapan *closed testing* di Google Play Console.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Cara Menjalankan Secara Lokal
+1. Clone repositori:
+   ```bash
+   git clone https://github.com/Leo-Newbies/lifesync-app
